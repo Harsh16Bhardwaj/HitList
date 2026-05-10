@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harsh Bhardwaj | BuildOS Portfolio</title>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700&f[]=cabinet-grotesk@500,600,700,800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0}
+:root{
+  color-scheme:light;
+  --bg:#f4f6f5;
+  --paper:#ffffff;
+  --paper-2:#f7f9f8;
+  --ink:#171717;
+  --muted:#626966;
+  --soft:#858d89;
+  --line:#d9e0dc;
+  --line-strong:#c7d1cc;
+  --accent:#0d6b68;
+  --accent-dark:#064b4a;
+  --accent-soft:#d8e8e5;
+  --gold:#a86f14;
+  --gold-soft:#f0dfbd;
+  --blue:#235c8f;
+  --blue-soft:#dce8f3;
+  --green:#427543;
+  --green-soft:#dcebd8;
+  --purple:#7650a8;
+  --purple-soft:#e7def1;
+  --danger:#9f3d61;
+  --shadow:0 18px 50px rgba(25,45,40,.08);
+  --shadow-sm:0 10px 30px rgba(25,45,40,.06);
+  --radius:8px;
+  --font-display:"Cabinet Grotesk",system-ui,sans-serif;
+  --font-body:"Satoshi",system-ui,sans-serif;
+}
+[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#11110f;
+  --paper:#181714;
+  --paper-2:#1e1d19;
+  --ink:#f2eee7;
+  --muted:#aaa398;
+  --soft:#817b72;
+  --line:#2d2a25;
+  --line-strong:#413d35;
+  --accent:#7cc7bd;
+  --accent-dark:#a8ddd5;
+  --accent-soft:#213a38;
+  --gold:#e0b15a;
+  --gold-soft:#423721;
+  --blue:#8ab5e1;
+  --blue-soft:#202f40;
+  --green:#9dcb84;
+  --green-soft:#263624;
+  --purple:#b99be0;
+  --purple-soft:#342a42;
+  --danger:#e288a7;
+  --shadow:0 18px 50px rgba(0,0,0,.28);
+  --shadow-sm:0 10px 30px rgba(0,0,0,.2);
+}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{
+  min-height:100dvh;
+  background:
+    linear-gradient(90deg,rgba(13,107,104,.055) 1px,transparent 1px),
+    linear-gradient(180deg,rgba(13,107,104,.045) 1px,transparent 1px),
+    var(--bg);
+  background-size:56px 56px;
+  color:var(--ink);
+  font-family:var(--font-body);
+  line-height:1.55;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.page{min-height:100dvh}
+.shell{width:min(1160px,calc(100% - 40px));margin:0 auto}
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:10;
+  border-bottom:1px solid color-mix(in srgb,var(--line) 82%,transparent);
+  background:color-mix(in srgb,var(--bg) 86%,transparent);
+  backdrop-filter:blur(16px);
+}
+.topbar .shell{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.mark{
+  width:36px;
+  height:36px;
+  border:1px solid var(--line-strong);
+  border-radius:8px;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:4px;
+  padding:7px;
+  background:var(--paper);
+  box-shadow:var(--shadow-sm);
+}
+.mark span{border-radius:3px;background:var(--accent)}
+.mark span:nth-child(2){background:var(--gold)}
+.mark span:nth-child(3){background:var(--blue)}
+.mark span:nth-child(4){background:var(--ink)}
+.brand-title{font-family:var(--font-display);font-size:1.08rem;font-weight:800;line-height:1}
+.brand-subtitle{font-size:.78rem;color:var(--muted);margin-top:2px}
+.nav{display:flex;align-items:center;gap:8px}
+.nav a,.theme-toggle{
+  height:36px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid transparent;
+  border-radius:7px;
+  color:var(--muted);
+  font-size:.86rem;
+  font-weight:700;
+}
+.nav a{padding:0 12px}
+.nav a:hover,.theme-toggle:hover{border-color:var(--line);background:var(--paper);color:var(--ink)}
+.theme-toggle{width:36px}
+.theme-toggle svg{width:17px;height:17px}
+main{padding:44px 0 64px}
+.hero{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 330px;
+  gap:28px;
+  align-items:stretch;
+  margin-bottom:28px;
+}
+.hero-main,.profile-card,.section,.project-card,.roadmap-card{
+  background:color-mix(in srgb,var(--paper) 94%,transparent);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);
+}
+.hero-main{
+  padding:38px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  min-height:470px;
+}
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  color:var(--accent-dark);
+  font-size:.78rem;
+  font-weight:800;
+  letter-spacing:0;
+  text-transform:uppercase;
+}
+.eyebrow::before{content:"";width:34px;height:2px;background:var(--accent)}
+h1{
+  max-width:780px;
+  margin-top:28px;
+  font-family:var(--font-display);
+  font-size:5.8rem;
+  line-height:.88;
+  letter-spacing:0;
+}
+.hero-copy{
+  max-width:660px;
+  margin-top:26px;
+  color:var(--muted);
+  font-size:1.08rem;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{
+  min-height:42px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  border-radius:7px;
+  border:1px solid var(--line-strong);
+  padding:0 15px;
+  font-size:.92rem;
+  font-weight:800;
+}
+.btn-primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn-secondary{background:var(--paper);color:var(--ink)}
+.btn svg{width:17px;height:17px}
+.metrics{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  margin-top:36px;
+}
+.metric{
+  border:1px solid var(--line);
+  border-radius:7px;
+  background:var(--paper-2);
+  padding:14px;
+}
+.metric strong{
+  display:block;
+  font-family:var(--font-display);
+  font-size:1.8rem;
+  line-height:1;
+}
+.metric span{display:block;margin-top:6px;color:var(--muted);font-size:.82rem;font-weight:700}
+.profile-card{padding:24px;display:flex;flex-direction:column;justify-content:space-between}
+.profile-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}
+.avatar{
+  width:66px;
+  height:66px;
+  border-radius:8px;
+  border:1px solid var(--line-strong);
+  background:
+    linear-gradient(135deg,var(--accent-soft),transparent),
+    var(--paper-2);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:var(--font-display);
+  font-size:1.45rem;
+  font-weight:800;
+}
+.status{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent-dark);
+  padding:7px 10px;
+  font-size:.76rem;
+  font-weight:900;
+}
+.status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.profile-card h2{font-family:var(--font-display);font-size:1.75rem;line-height:1;margin-bottom:10px}
+.profile-card p{color:var(--muted);font-size:.95rem}
+.info-list{display:grid;gap:12px;margin:26px 0}
+.info-row{
+  display:flex;
+  justify-content:space-between;
+  gap:18px;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--line);
+  font-size:.9rem;
+}
+.info-row span:first-child{color:var(--soft);font-weight:700}
+.info-row span:last-child{text-align:right;font-weight:800}
+.skill-cloud{display:flex;flex-wrap:wrap;gap:8px}
+.pill{
+  display:inline-flex;
+  align-items:center;
+  min-height:27px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:var(--paper-2);
+  padding:0 10px;
+  color:var(--muted);
+  font-size:.78rem;
+  font-weight:800;
+}
+.section{padding:28px;margin-top:18px}
+.section-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:22px;
+  margin-bottom:22px;
+}
+.section-kicker{
+  color:var(--accent-dark);
+  font-size:.76rem;
+  font-weight:900;
+  letter-spacing:0;
+  text-transform:uppercase;
+}
+.section h2{
+  margin-top:5px;
+  font-family:var(--font-display);
+  font-size:2rem;
+  line-height:1.04;
+}
+.section-note{max-width:460px;color:var(--muted);font-size:.94rem;text-align:right}
+.featured-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.infra-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.project-card{
+  position:relative;
+  overflow:hidden;
+  padding:22px;
+  min-height:260px;
+  display:flex;
+  flex-direction:column;
+}
+.project-card::before{
+  content:"";
+  position:absolute;
+  inset:0 0 auto;
+  height:4px;
+  background:var(--accent);
+}
+.project-card.gold::before{background:var(--gold)}
+.project-card.blue::before{background:var(--blue)}
+.project-card.green::before{background:var(--green)}
+.project-card.purple::before{background:var(--purple)}
+.project-card.danger::before{background:var(--danger)}
+.project-meta{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}
+.label{
+  display:inline-flex;
+  align-items:center;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:var(--paper-2);
+  color:var(--muted);
+  padding:5px 9px;
+  font-size:.72rem;
+  font-weight:900;
+  letter-spacing:0;
+  text-transform:uppercase;
+}
+.project-number{
+  color:color-mix(in srgb,var(--ink) 17%,transparent);
+  font-family:var(--font-display);
+  font-size:2.35rem;
+  font-weight:800;
+  line-height:.85;
+}
+.project-card h3{
+  font-family:var(--font-display);
+  font-size:1.45rem;
+  line-height:1.05;
+  margin-bottom:10px;
+}
+.project-card p{color:var(--muted);font-size:.94rem}
+.project-card.featured{min-height:390px;padding:26px}
+.project-card.featured h3{font-size:2rem}
+.project-card.featured p{font-size:1rem}
+.impact{
+  margin-top:18px;
+  padding:13px 14px;
+  border-left:3px solid var(--accent);
+  background:var(--accent-soft);
+  color:var(--accent-dark);
+  border-radius:0 7px 7px 0;
+  font-size:.9rem;
+  font-weight:800;
+}
+.project-card.gold .impact{border-color:var(--gold);background:var(--gold-soft);color:var(--gold)}
+.project-card.blue .impact{border-color:var(--blue);background:var(--blue-soft);color:var(--blue)}
+.project-card.green .impact{border-color:var(--green);background:var(--green-soft);color:var(--green)}
+.project-card.purple .impact{border-color:var(--purple);background:var(--purple-soft);color:var(--purple)}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:20px}
+.tag{
+  border:1px solid var(--line);
+  border-radius:6px;
+  background:var(--paper-2);
+  padding:5px 8px;
+  color:var(--soft);
+  font-size:.75rem;
+  font-weight:800;
+}
+.protocol{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 380px;
+  gap:20px;
+  align-items:stretch;
+}
+.code-panel{
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:#151512;
+  color:#eae2d7;
+  padding:18px;
+  overflow:auto;
+  font:500 .82rem/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;
+}
+[data-theme="dark"] .code-panel{background:#0c0c0b}
+.code-panel .key{color:#93d8cf}
+.code-panel .value{color:#e5bd76}
+.roadmap-card{padding:8px}
+.timeline{display:grid;gap:0}
+.phase{
+  display:grid;
+  grid-template-columns:108px 22px minmax(0,1fr);
+  gap:14px;
+  padding:15px;
+}
+.phase:not(:last-child){border-bottom:1px solid var(--line)}
+.phase-date{color:var(--soft);font-size:.78rem;font-weight:900;text-transform:uppercase}
+.phase-pin{position:relative;display:flex;justify-content:center}
+.phase-pin::before{content:"";width:11px;height:11px;margin-top:5px;border-radius:50%;background:var(--paper);border:2px solid var(--accent)}
+.phase-title{font-weight:900}
+.phase-copy{color:var(--muted);font-size:.92rem;margin-top:3px}
+.footer{padding:26px 0 38px;color:var(--soft);font-size:.84rem}
+.footer .shell{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-top:22px}
+@media(max-width:980px){
+  .hero,.protocol{grid-template-columns:1fr}
+  .hero-main{min-height:auto}
+  h1{font-size:4.4rem}
+  .project-grid,.infra-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:760px){
+  .shell{width:min(100% - 28px,1160px)}
+  .nav a{display:none}
+  main{padding-top:26px}
+  .hero-main{padding:26px}
+  h1{font-size:3rem;line-height:.94}
+  .metrics{grid-template-columns:repeat(2,1fr)}
+  .featured-grid,.project-grid,.infra-grid{grid-template-columns:1fr}
+  .section{padding:22px}
+  .section-head{display:block}
+  .section-note{text-align:left;margin-top:10px}
+  .project-card.featured,.project-card{min-height:auto}
+  .phase{grid-template-columns:1fr}
+  .phase-pin{display:none}
+  .footer .shell{display:block}
+  .footer span{display:block;margin-top:6px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="topbar">
+    <div class="shell">
+      <a class="brand" href="#top" aria-label="Harsh Bhardwaj BuildOS home">
+        <span class="mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span>
+          <span class="brand-title">Harsh Bhardwaj</span>
+          <span class="brand-subtitle">BuildOS portfolio roadmap</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Page navigation">
+        <a href="#flagship">Flagship</a>
+        <a href="#tools">Tools</a>
+        <a href="#roadmap">Roadmap</a>
+        <button class="theme-toggle" data-theme-toggle aria-label="Toggle color theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v2M12 19v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M3 12h2M19 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/><circle cx="12" cy="12" r="4"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell" id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-main">
+        <div>
+          <div class="eyebrow">Codex Pro build plan</div>
+          <h1 id="hero-title">Projects that read like proof of work.</h1>
+          <p class="hero-copy">A focused engineering roadmap for building useful AI systems, developer tools, and personal infrastructure. The goal is simple: turn extra compute and agent time into resume-grade artifacts with real demos.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#flagship">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              View projects
+            </a>
+            <a class="btn btn-secondary" href="#roadmap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+              Build sequence
+            </a>
+          </div>
+        </div>
+        <div class="metrics" aria-label="Build plan metrics">
+          <div class="metric"><strong>12</strong><span>Total builds</span></div>
+          <div class="metric"><strong>2</strong><span>Flagship systems</span></div>
+          <div class="metric"><strong>1</strong><span>Core protocol</span></div>
+          <div class="metric"><strong>10</strong><span>Week sprint</span></div>
+        </div>
+      </div>
+
+      <aside class="profile-card" aria-label="Profile summary">
+        <div>
+          <div class="profile-top">
+            <div class="avatar">HB</div>
+            <div class="status">Ready to build</div>
+          </div>
+          <h2>Builder profile</h2>
+          <p>AI tooling, automation, local infrastructure, applied ML, and practical systems that can be shown in interviews without overexplaining.</p>
+          <div class="info-list">
+            <div class="info-row"><span>Focus</span><span>Agentic systems</span></div>
+            <div class="info-row"><span>Audience</span><span>Recruiters + teams</span></div>
+            <div class="info-row"><span>Output</span><span>Demos + case studies</span></div>
+          </div>
+        </div>
+        <div class="skill-cloud" aria-label="Core skills">
+          <span class="pill">Playwright</span>
+          <span class="pill">ML filtering</span>
+          <span class="pill">LangGraph</span>
+          <span class="pill">JSON schemas</span>
+          <span class="pill">Local LLMs</span>
+          <span class="pill">Automation</span>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section" id="flagship">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">High-signal portfolio pieces</div>
+          <h2>Flagship systems</h2>
+        </div>
+        <p class="section-note">These are the projects that can anchor a resume, GitHub profile, or interview story because they combine product thinking with engineering depth.</p>
+      </div>
+
+      <div class="featured-grid">
+        <article class="project-card featured gold">
+          <div class="project-meta">
+            <span class="label">Priority 1</span>
+            <span class="project-number">01</span>
+          </div>
+          <h3>The Career Ghost</h3>
+          <p>An automated background job scout that scrapes listings, classifies role fit, and prepares tailored application context so the right roles get attention first.</p>
+          <div class="impact">Resume angle: applied ML pipeline with human-in-the-loop feedback and a measurable application workflow.</div>
+          <div class="tags">
+            <span class="tag">Web scraping</span>
+            <span class="tag">ML ranking</span>
+            <span class="tag">Overleaf context</span>
+            <span class="tag">Job automation</span>
+          </div>
+        </article>
+
+        <article class="project-card featured">
+          <div class="project-meta">
+            <span class="label">Priority 2</span>
+            <span class="project-number">02</span>
+          </div>
+          <h3>The Council of Agents</h3>
+          <p>A multi-agent framework where specialized agents research, ideate, create, and hand work to a master orchestrator through compact structured messages.</p>
+          <div class="impact">Resume angle: agent orchestration, scoped knowledge bases, approval workflows, and cost-aware inter-agent communication.</div>
+          <div class="tags">
+            <span class="tag">Multi-agent</span>
+            <span class="tag">LangGraph</span>
+            <span class="tag">A2A protocol</span>
+            <span class="tag">Knowledge bases</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="protocol">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Reusable architecture</div>
+          <h2>Core protocol</h2>
+        </div>
+        <p class="section-note">One small spec can become the backbone of several builds: agent handoffs, repo analysis, token savings, and project memory.</p>
+      </div>
+
+      <div class="protocol">
+        <article class="project-card blue">
+          <div class="project-meta">
+            <span class="label">Protocol layer</span>
+            <span class="project-number">03</span>
+          </div>
+          <h3>Agent-to-Agent Handoff Protocol</h3>
+          <p>A JSON schema for passing compact context packets between tools. It reduces redundant re-reads, keeps next actions explicit, and makes agent collaboration easier to debug.</p>
+          <div class="tags">
+            <span class="tag">JSON schema</span>
+            <span class="tag">Context packets</span>
+            <span class="tag">Token savings</span>
+            <span class="tag">Codex workflows</span>
+          </div>
+        </article>
+        <pre class="code-panel" aria-label="Example A2A context packet"><code>{
+  <span class="key">"from"</span>: <span class="value">"repo_mapper"</span>,
+  <span class="key">"to"</span>: <span class="value">"code_generator"</span>,
+  <span class="key">"context_version"</span>: 1,
+  <span class="key">"models"</span>: [<span class="value">"User"</span>, <span class="value">"Post"</span>],
+  <span class="key">"changed_files"</span>: [<span class="value">"schema.prisma"</span>],
+  <span class="key">"next_action"</span>: <span class="value">"generate_crud"</span>
+}</code></pre>
+      </div>
+    </section>
+
+    <section class="section" id="tools">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Useful smaller builds</div>
+          <h2>Utility tools</h2>
+        </div>
+        <p class="section-note">Smaller, shippable tools that support the flagship work while adding visible breadth to the portfolio.</p>
+      </div>
+
+      <div class="project-grid">
+        <article class="project-card blue">
+          <div class="project-meta"><span class="label">Tool 1</span><span class="project-number">04</span></div>
+          <h3>Repo-to-Graph Mapper</h3>
+          <p>Crawls a codebase, analyzes imports, and outputs a structured graph for agents or developers entering an unfamiliar repo.</p>
+          <div class="tags"><span class="tag">Static analysis</span><span class="tag">Graphs</span><span class="tag">Context prep</span></div>
+        </article>
+        <article class="project-card green">
+          <div class="project-meta"><span class="label">Tool 2</span><span class="project-number">05</span></div>
+          <h3>Passive Learning Digest</h3>
+          <p>Turns a syllabus into a daily structured study digest with concise explanations and revision prompts.</p>
+          <div class="tags"><span class="tag">Education</span><span class="tag">Scheduling</span><span class="tag">Summaries</span></div>
+        </article>
+        <article class="project-card gold">
+          <div class="project-meta"><span class="label">Tool 3</span><span class="project-number">06</span></div>
+          <h3>DSA Revision Extension</h3>
+          <p>A browser extension for spaced repetition that surfaces short DSA review sessions during normal browsing.</p>
+          <div class="tags"><span class="tag">Browser extension</span><span class="tag">DSA</span><span class="tag">Spaced repetition</span></div>
+        </article>
+        <article class="project-card purple">
+          <div class="project-meta"><span class="label">Tool 4</span><span class="project-number">07</span></div>
+          <h3>Token-Saver Pre-Processor</h3>
+          <p>Compresses code context before it reaches AI tools by removing low-value noise while preserving meaning.</p>
+          <div class="tags"><span class="tag">Token economy</span><span class="tag">Code parsing</span><span class="tag">Preprocessing</span></div>
+        </article>
+        <article class="project-card danger">
+          <div class="project-meta"><span class="label">Tool 5</span><span class="project-number">08</span></div>
+          <h3>Freelance Context Snapshot</h3>
+          <p>Captures project state, tabs, notes, terminal context, and key files so switching between projects is less expensive.</p>
+          <div class="tags"><span class="tag">Productivity</span><span class="tag">State capture</span><span class="tag">Freelance ops</span></div>
+        </article>
+        <article class="project-card">
+          <div class="project-meta"><span class="label">Tool 6</span><span class="project-number">09</span></div>
+          <h3>AI State & Token Manager</h3>
+          <p>A persistent memory layer that tracks changed files, updates, token usage, and suggested next actions.</p>
+          <div class="tags"><span class="tag">Agent memory</span><span class="tag">Project state</span><span class="tag">Debugging</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="infra">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Personal infrastructure</div>
+          <h2>Systems that compound</h2>
+        </div>
+        <p class="section-note">These builds make the workspace more powerful and give the portfolio a practical systems-engineering edge.</p>
+      </div>
+
+      <div class="infra-grid">
+        <article class="project-card gold">
+          <div class="project-meta"><span class="label">Infra 1</span><span class="project-number">10</span></div>
+          <h3>BitTorrent-Inspired Video Sharing</h3>
+          <p>A P2P video-sharing experiment that reduces reliance on central hosting and explores distributed delivery.</p>
+          <div class="tags"><span class="tag">P2P</span><span class="tag">Video</span><span class="tag">Networking</span></div>
+        </article>
+        <article class="project-card purple">
+          <div class="project-meta"><span class="label">Infra 2</span><span class="project-number">11</span></div>
+          <h3>Personal Device Cloud</h3>
+          <p>Turns secondary storage into a private cross-device file layer for phone, laptop, and workstation workflows.</p>
+          <div class="tags"><span class="tag">Private cloud</span><span class="tag">Storage</span><span class="tag">Sync</span></div>
+        </article>
+        <article class="project-card green">
+          <div class="project-meta"><span class="label">Infra 3</span><span class="project-number">12</span></div>
+          <h3>Secondary-PC Ollama Bridge</h3>
+          <p>Offloads local LLM compute to another machine and connects it back into the primary coding environment.</p>
+          <div class="tags"><span class="tag">Ollama</span><span class="tag">Local LLM</span><span class="tag">IDE integration</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="roadmap">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Execution order</div>
+          <h2>Build sequence</h2>
+        </div>
+        <p class="section-note">The order prioritizes resume impact first, then shared infrastructure, then smaller compounding utilities.</p>
+      </div>
+
+      <div class="roadmap-card">
+        <div class="timeline">
+          <div class="phase">
+            <div class="phase-date">Phase 0</div>
+            <div class="phase-pin"></div>
+            <div><div class="phase-title">Scope the flagship work</div><div class="phase-copy">Define Career Ghost MVP, A2A protocol draft, demo criteria, and GitHub readme structure.</div></div>
+          </div>
+          <div class="phase">
+            <div class="phase-date">Weeks 1-2</div>
+            <div class="phase-pin"></div>
+            <div><div class="phase-title">Ship Career Ghost MVP</div><div class="phase-copy">Scraper, ranking model, role annotations, and application context output.</div></div>
+          </div>
+          <div class="phase">
+            <div class="phase-date">Weeks 3-4</div>
+            <div class="phase-pin"></div>
+            <div><div class="phase-title">Build the protocol foundation</div><div class="phase-copy">A2A schema, Repo-to-Graph Mapper, and token-aware handoff examples.</div></div>
+          </div>
+          <div class="phase">
+            <div class="phase-date">Weeks 5-7</div>
+            <div class="phase-pin"></div>
+            <div><div class="phase-title">Develop Council of Agents</div><div class="phase-copy">Orchestration, private knowledge bases, approval flow, token saver, and AI state manager.</div></div>
+          </div>
+          <div class="phase">
+            <div class="phase-date">Weeks 8-10</div>
+            <div class="phase-pin"></div>
+            <div><div class="phase-title">Add infrastructure wins</div><div class="phase-copy">Ollama Bridge, Personal Device Cloud, and Freelance Context Snapshot.</div></div>
+          </div>
+          <div class="phase">
+            <div class="phase-date">Week 11+</div>
+            <div class="phase-pin"></div>
+            <div><div class="phase-title">Round out the portfolio</div><div class="phase-copy">P2P video, DSA extension, and Passive Learning Digest with clean case studies.</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell">
+      <strong>BuildOS by Harsh Bhardwaj</strong>
+      <span>Resume-focused project roadmap updated for Codex Pro execution.</span>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var toggle=document.querySelector("[data-theme-toggle]");
+  var stored=null;
+  try{stored=localStorage.getItem("buildos-theme")}catch(e){}
+  if(stored){root.setAttribute("data-theme",stored)}
+
+  function icon(mode){
+    if(!toggle)return;
+    toggle.innerHTML=mode==="dark"
+      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3 6.7 6.7 0 0 0 21 12.8z"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v2M12 19v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M3 12h2M19 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/><circle cx="12" cy="12" r="4"/></svg>';
+  }
+
+  icon(root.getAttribute("data-theme"));
+  if(toggle){
+    toggle.addEventListener("click",function(){
+      var next=root.getAttribute("data-theme")==="dark"?"light":"dark";
+      root.setAttribute("data-theme",next);
+      try{localStorage.setItem("buildos-theme",next)}catch(e){}
+      icon(next);
+    });
+  }
+})();
+</script>
+</body>
+</html>
